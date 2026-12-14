@@ -1,7 +1,12 @@
 // 試玩模式：不連 Google，直接在這台電腦的瀏覽器裡執行同一份 Code.gs。
 // 同一個瀏覽器開多個分頁（老師一頁、各組各一頁）就能模擬整個流程。
 window.makeDemoApi = async function () {
-  const code = await (await fetch('apps-script/Code.gs', { cache: 'no-store' })).text();
+  let code = window.DEMO_CODE;
+  if (!code) {
+    const r = await fetch('apps-script/Code.gs', { cache: 'no-store' });
+    if (!r.ok) throw new Error('試玩模式缺少 demo-backend.js，請把它上傳到 GitHub');
+    code = await r.text();
+  }
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { throw new Error('試玩模式的瀏覽器儲存空間滿了，請按「清除試玩資料」'); } }

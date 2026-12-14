@@ -1,3 +1,2 @@
-// 部署 Google Apps Script 後，把網頁應用程式的網址（結尾是 /exec）貼在下面引號裡。
-// 例如：window.STUFF_API = 'https://script.google.com/macros/s/AKfycb.../exec';
-window.STUFF_API = '';
+// Google Apps Script 網頁應用程式網址（sylin.dba@gmail.com 部署）
+window.STUFF_API = 'https://script.google.com/macros/s/AKfycbxj-qCVRJEvKPromaURMDd1zn1F9MJVxRTOScvyn712M7JiOYxkDKR3lzajU3t75RYL/exec';
